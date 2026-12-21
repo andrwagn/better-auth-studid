@@ -26,6 +26,7 @@ export function studid(options: StudidPluginOptions) {
     requirePersistent = true,
     callbackUrl,
     emailDomain = 'uni.verification',
+    mode = 'live',
     onSuccess,
   } = options
 
@@ -79,6 +80,7 @@ export function studid(options: StudidPluginOptions) {
             secretToken,
             redirectUrl,
             serviceName,
+            mode
           )
 
           const state: StudidCallbackState = { verificationId, secretToken }
