@@ -7,11 +7,12 @@ export async function createVerification(
   secretToken: string,
   redirectUrl: string,
   serviceName: string,
+  mode: 'live' | 'test' = 'live',
 ): Promise<{ id: string; link: string }> {
   const response = await fetch(`${baseUrl}/v2/auth/verification`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ secretToken, redirectUrl, serviceName }),
+    body: JSON.stringify({ secretToken, redirectUrl, serviceName, mode }),
   })
   if (!response.ok) {
     throw new Error(`Studid API error: ${response.status} ${response.statusText}`)

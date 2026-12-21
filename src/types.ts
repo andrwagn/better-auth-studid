@@ -5,6 +5,7 @@ export interface StudidPluginOptions {
   requirePersistent?: boolean
   callbackUrl?: string
   emailDomain?: string
+  mode?: 'live' | 'test'
   onSuccess?: string | ((data: StudidAuthResult) => string | Promise<string>)
 }
 
